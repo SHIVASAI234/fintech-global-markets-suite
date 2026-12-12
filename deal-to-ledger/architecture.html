@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Systems Architecture — OMS, EMS, Risk, Clearing, Accounting &amp; Regulatory Platforms | Deal-to-Ledger</title>
+<meta name="description" content="Enterprise architecture of capital markets systems: order management, execution management, risk, market data, trade repositories, clearing houses, accounting, data warehouses and regulatory reporting — and how trade data moves between them.">
+<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/architecture.html">
+<meta property="og:title" content="Financial Systems Architecture — Deal-to-Ledger">
+<meta property="og:description" content="How trade data moves across the enterprise platform estate, from OMS to regulatory reporting.">
+<meta name="theme-color" content="#0a192f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Financial Systems Architecture","description":"Enterprise architecture of capital markets trading, risk, settlement, accounting and regulatory systems.","learningResourceType":"Interactive guide","provider":{"@type":"Organization","name":"Deal-to-Ledger"}}
+</script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="brand" href="index.html"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+  <ul class="nav-links">
+    <li><a href="lifecycle.html">Lifecycle</a></li>
+    <li><a href="asset-classes.html">Asset Classes</a></li>
+    <li><a href="architecture.html" aria-current="page">Architecture</a></li>
+    <li><a href="lineage.html">Data Lineage</a></li>
+    <li><a href="exceptions.html">Exceptions</a></li>
+    <li><a href="reporting.html">Reporting</a></li>
+    <li><a href="regulatory.html">Regulatory</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="index.html#demonstrates" class="nav-cta">What This Demonstrates</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Financial Systems Architecture</p>
+    <span class="eyebrow">Enterprise View</span>
+    <h1>Financial Systems Architecture</h1>
+    <p>A trade is not processed by a system. It is processed by an estate — order management, execution, risk, market data, clearing, settlement, accounting, warehousing and regulatory platforms — stitched together by events, messages and reconciliations. Here is how the pieces connect.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="card arch-wrap reveal" style="padding:1.6rem">
+      <svg viewBox="0 0 980 640" role="img" aria-label="Enterprise systems architecture: front office, middle office, back office, finance and regulatory layers with data flows" class="arch-svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4ff"/>
+          </marker>
+          <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#b197fc"/>
+          </marker>
+        </defs>
+
+        <!-- layer bands -->
+        <rect x="10" y="14" width="960" height="96" rx="12" fill="rgba(100,255,218,0.05)" stroke="rgba(100,255,218,0.25)"/>
+        <rect x="10" y="126" width="960" height="96" rx="12" fill="rgba(0,212,255,0.05)" stroke="rgba(0,212,255,0.25)"/>
+        <rect x="10" y="238" width="960" height="96" rx="12" fill="rgba(255,209,102,0.05)" stroke="rgba(255,209,102,0.25)"/>
+        <rect x="10" y="350" width="960" height="96" rx="12" fill="rgba(177,151,252,0.05)" stroke="rgba(177,151,252,0.25)"/>
+        <rect x="10" y="462" width="960" height="96" rx="12" fill="rgba(255,107,129,0.05)" stroke="rgba(255,107,129,0.25)"/>
+
+        <text x="30" y="40" fill="#64ffda" font-size="12" letter-spacing="2">FRONT OFFICE · DECISION &amp; EXECUTION</text>
+        <text x="30" y="152" fill="#00d4ff" font-size="12" letter-spacing="2">MIDDLE OFFICE · VALIDATION, RISK &amp; COLLATERAL</text>
+        <text x="30" y="264" fill="#ffd166" font-size="12" letter-spacing="2">BACK OFFICE · CONFIRM, CLEAR, SETTLE, RECONCILE</text>
+        <text x="30" y="376" fill="#b197fc" font-size="12" letter-spacing="2">FINANCE · ACCOUNTING &amp; THE LEDGER</text>
+        <text x="30" y="488" fill="#ff6b81" font-size="12" letter-spacing="2">REGULATORY &amp; ANALYTICS · SUBMISSION &amp; INSIGHT</text>
+
+        <!-- Front office boxes -->
+        <g>
+          <rect x="40" y="54" width="150" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(100,255,218,0.4)"/>
+          <text x="115" y="80" text-anchor="middle" fill="#e6f1ff" font-size="13">OMS</text>
+          <rect x="215" y="54" width="150" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(100,255,218,0.4)"/>
+          <text x="290" y="80" text-anchor="middle" fill="#e6f1ff" font-size="13">EMS / FIX GWY</text>
+          <rect x="390" y="54" width="150" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(100,255,218,0.4)"/>
+          <text x="465" y="80" text-anchor="middle" fill="#e6f1ff" font-size="13">MARKET DATA</text>
+          <rect x="565" y="54" width="150" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(100,255,218,0.4)"/>
+          <text x="640" y="80" text-anchor="middle" fill="#e6f1ff" font-size="13">VENUES / SEFs</text>
+          <rect x="740" y="54" width="200" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(100,255,218,0.4)"/>
+          <text x="840" y="80" text-anchor="middle" fill="#e6f1ff" font-size="13">REFERENCE DATA MDM</text>
+        </g>
+
+        <!-- Middle office boxes -->
+        <g>
+          <rect x="40" y="166" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(0,212,255,0.4)"/>
+          <text x="130" y="192" text-anchor="middle" fill="#e6f1ff" font-size="13">TRADE CAPTURE / VALIDATION</text>
+          <rect x="245" y="166" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(0,212,255,0.4)"/>
+          <text x="335" y="192" text-anchor="middle" fill="#e6f1ff" font-size="13">PRE-TRADE RISK / LIMITS</text>
+          <rect x="450" y="166" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(0,212,255,0.4)"/>
+          <text x="540" y="192" text-anchor="middle" fill="#e6f1ff" font-size="13">COLLATERAL / MARGIN (SIMM)</text>
+          <rect x="655" y="166" width="285" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(0,212,255,0.4)"/>
+          <text x="797" y="192" text-anchor="middle" fill="#e6f1ff" font-size="13">INTRADAY RISK ANALYTICS</text>
+        </g>
+
+        <!-- Back office boxes -->
+        <g>
+          <rect x="40" y="278" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,209,102,0.4)"/>
+          <text x="130" y="304" text-anchor="middle" fill="#e6f1ff" font-size="13">CONFIRMATION (CTM/MarkitWire)</text>
+          <rect x="245" y="278" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,209,102,0.4)"/>
+          <text x="335" y="304" text-anchor="middle" fill="#e6f1ff" font-size="13">CLEARING (LCH/CME/FICC)</text>
+          <rect x="450" y="278" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,209,102,0.4)"/>
+          <text x="540" y="304" text-anchor="middle" fill="#e6f1ff" font-size="13">SETTLEMENT (CSD/CLS/SWIFT)</text>
+          <rect x="655" y="278" width="285" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,209,102,0.4)"/>
+          <text x="797" y="304" text-anchor="middle" fill="#e6f1ff" font-size="13">RECONCILIATION (Nostro/Depot)</text>
+        </g>
+
+        <!-- Finance boxes -->
+        <g>
+          <rect x="40" y="390" width="220" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(177,151,252,0.4)"/>
+          <text x="150" y="416" text-anchor="middle" fill="#e6f1ff" font-size="13">ACCOUNTING SUB-LEDGER</text>
+          <rect x="285" y="390" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(177,151,252,0.4)"/>
+          <text x="375" y="416" text-anchor="middle" fill="#e6f1ff" font-size="13">GENERAL LEDGER</text>
+          <rect x="490" y="390" width="200" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(177,151,252,0.4)"/>
+          <text x="590" y="416" text-anchor="middle" fill="#e6f1ff" font-size="13">CONSOLIDATION / CLOSE</text>
+          <rect x="715" y="390" width="225" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(177,151,252,0.4)"/>
+          <text x="827" y="416" text-anchor="middle" fill="#e6f1ff" font-size="13">VALUATION / IPV ENGINE</text>
+        </g>
+
+        <!-- Regulatory boxes -->
+        <g>
+          <rect x="40" y="502" width="220" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,107,129,0.4)"/>
+          <text x="150" y="528" text-anchor="middle" fill="#e6f1ff" font-size="13">TRADE REPOSITORIES (GTR)</text>
+          <rect x="285" y="502" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,107,129,0.4)"/>
+          <text x="375" y="528" text-anchor="middle" fill="#e6f1ff" font-size="13">ARM / APA (MiFIR)</text>
+          <rect x="490" y="502" width="180" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,107,129,0.4)"/>
+          <text x="580" y="528" text-anchor="middle" fill="#e6f1ff" font-size="13">CAT / CFTC 43-45</text>
+          <rect x="695" y="502" width="245" height="44" rx="8" fill="rgba(23,42,69,0.9)" stroke="rgba(255,107,129,0.4)"/>
+          <text x="817" y="528" text-anchor="middle" fill="#e6f1ff" font-size="13">DATA WAREHOUSE / LAKE</text>
+        </g>
+
+        <!-- vertical flows -->
+        <path d="M 130 98 L 130 166" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 290 98 L 335 166" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 465 98 L 540 166" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 640 98 C 640 140, 130 130, 130 166" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 840 98 C 840 140, 920 130, 797 166" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+
+        <path d="M 130 210 L 130 278" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 335 210 L 335 278" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 540 210 L 540 278" stroke="#00d4ff" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+
+        <path d="M 335 322 L 335 390" stroke="#b197fc" stroke-width="1.6" fill="none" marker-end="url(#arr3)"/>
+        <path d="M 540 322 L 540 322 L 700 322 L 700 370 L 827 370 L 827 390" stroke="#b197fc" stroke-width="1.6" fill="none" marker-end="url(#arr3)"/>
+        <path d="M 150 322 L 150 390" stroke="#b197fc" stroke-width="1.6" fill="none" marker-end="url(#arr3)"/>
+
+        <path d="M 260 412 L 260 412" stroke="#b197fc" stroke-width="1.6" fill="none"/>
+        <path d="M 285 412 L 260 412" stroke="#b197fc" stroke-width="1.6" fill="none" marker-end="url(#arr3)"/>
+        <path d="M 465 412 L 490 412" stroke="#b197fc" stroke-width="1.6" fill="none" marker-end="url(#arr3)"/>
+
+        <path d="M 150 434 L 150 502" stroke="#ff6b81" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 375 434 L 375 502" stroke="#ff6b81" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 590 434 C 590 470, 580 470, 580 502" stroke="#ff6b81" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 590 434 C 590 480, 700 480, 760 502" stroke="#ff6b81" stroke-width="1.6" fill="none" marker-end="url(#arr2)"/>
+
+        <text x="940" y="620" text-anchor="end" fill="#8892b0" font-size="10.5">Blue = trade/event flow · Purple = financial flow · Red = regulatory population flow</text>
+      </svg>
+      <div class="arch-legend">
+        <span><i class="legend-swatch" style="background:rgba(100,255,218,0.5)"></i> Front Office</span>
+        <span><i class="legend-swatch" style="background:rgba(0,212,255,0.5)"></i> Middle Office</span>
+        <span><i class="legend-swatch" style="background:rgba(255,209,102,0.5)"></i> Back Office</span>
+        <span><i class="legend-swatch" style="background:rgba(177,151,252,0.5)"></i> Finance</span>
+        <span><i class="legend-swatch" style="background:rgba(255,107,129,0.5)"></i> Regulatory &amp; Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Data Movement</span>
+      <h2>Four integration patterns carry the whole estate.</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card reveal"><h3>1 · Event streaming</h3><p>Execution and lifecycle events published once, consumed by risk, P&amp;L, settlement and reporting. The modern pattern: Kafka-style topics per lifecycle event, guaranteeing one golden-source event drives many consumers.</p></div>
+      <div class="card reveal"><h3>2 · Messaging standards</h3><p>FIX between OMS/EMS and venues, SWIFT MT/MX between banks, custodians and CSDs, ISO 20022 for payments. The lingua franca that makes counterparty automation possible.</p></div>
+      <div class="card reveal"><h3>3 · Batch reconciliation</h3><p>End-of-day files and statement feeds (positions, cash, NAV) reconciled across systems and counterparties. Slow but exhaustive — the safety net under the streaming layer.</p></div>
+      <div class="card reveal"><h3>4 · Regulatory submission pipelines</h3><p>Validated extracts mapped to regulatory schemas, pushed to TRs, ARMs and the SEC, with acknowledgement and error loops that feed corrections back upstream.</p></div>
+    </div>
+    <div class="note reveal mt-3">
+      <b>Architecture lesson:</b> firms do not fail because they lack a system. They fail when two systems disagree about the same trade — because an event was transformed twice, a mapping drifted, or no reconciliation covers the seam. The architecture is only as strong as its weakest <a href="lineage.html">lineage link</a>.
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.8rem"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+        <p class="text-dim" style="max-width:280px">The definitive visual guide to how trades move through modern financial markets.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="lifecycle.html">Trade Lifecycle</a></li>
+        <li><a href="asset-classes.html">Asset Classes</a></li>
+        <li><a href="architecture.html">Systems Architecture</a></li>
+        <li><a href="lineage.html">Data Lineage</a></li>
+      </ul></div>
+      <div><h4>Operate</h4><ul>
+        <li><a href="exceptions.html">Exception Management</a></li>
+        <li><a href="reporting.html">Financial Reporting</a></li>
+        <li><a href="regulatory.html">Regulatory Reporting</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="learn.html">Knowledge Checks</a></li>
+        <li><a href="learn.html">Quizzes</a></li>
+        <li><a href="index.html#demonstrates">What This Demonstrates</a></li>
+      </ul></div>
+    </div>
+    <p class="footer-note">Deal-to-Ledger — educational platform. Content is for learning purposes and is not investment, legal or accounting advice.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

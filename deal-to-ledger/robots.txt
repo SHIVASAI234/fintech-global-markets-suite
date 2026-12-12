@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/sitemap.xml
