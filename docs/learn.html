@@ -3,23 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asset Class Coverage — Equities, Fixed Income, FX, Derivatives, Repos &amp; More | Deal-to-Ledger</title>
-<meta name="description" content="How ten asset classes move through the trade lifecycle: equities, fixed income, foreign exchange, futures, options, interest rate swaps, credit derivatives, repos, securities lending and commodities. Trade flow, cash flow, settlement process, accounting treatment and reporting obligations.">
-<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/asset-classes.html">
-<meta property="og:title" content="Asset Class Coverage — Deal-to-Ledger">
-<meta property="og:description" content="Trade flow, cash flow, settlement, accounting and reporting for ten asset classes.">
+<title>Interactive Learning Hub — Trade Lifecycle Quizzes &amp; Knowledge Checks | Deal-to-Ledger</title>
+<meta name="description" content="Test your capital markets operations knowledge: interactive trade lifecycle quizzes, settlement and operations challenges, and accounting knowledge checks — with explanations for every answer.">
+<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/learn.html">
+<meta property="og:title" content="Interactive Learning Hub — Deal-to-Ledger">
+<meta property="og:description" content="Trade lifecycle quizzes with reasoning for every answer. Earn your ledger badges.">
 <meta name="theme-color" content="#0a192f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ItemList","name":"Asset Class Coverage","itemListElement":[
-{"@type":"ListItem","position":1,"name":"Equities"},{"@type":"ListItem","position":2,"name":"Fixed Income"},
-{"@type":"ListItem","position":3,"name":"Foreign Exchange"},{"@type":"ListItem","position":4,"name":"Futures"},
-{"@type":"ListItem","position":5,"name":"Options"},{"@type":"ListItem","position":6,"name":"Interest Rate Swaps"},
-{"@type":"ListItem","position":7,"name":"Credit Derivatives"},{"@type":"ListItem","position":8,"name":"Repos"},
-{"@type":"ListItem","position":9,"name":"Securities Lending"},{"@type":"ListItem","position":10,"name":"Commodities"}]}
+{"@context":"https://schema.org","@type":"Course","name":"Deal-to-Ledger Interactive Learning Hub","description":"Interactive quizzes and knowledge checks covering the trade lifecycle, settlement operations, and financial reporting.","provider":{"@type":"Organization","name":"Deal-to-Ledger"},"educationalLevel":"Professional","about":["Trade Lifecycle","Post-Trade Processing","Settlement","Reconciliation"]}
 </script>
 </head>
 <body>
@@ -28,13 +23,13 @@
   <a class="brand" href="index.html"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
   <ul class="nav-links">
     <li><a href="lifecycle.html">Lifecycle</a></li>
-    <li><a href="asset-classes.html" aria-current="page">Asset Classes</a></li>
+    <li><a href="asset-classes.html">Asset Classes</a></li>
     <li><a href="architecture.html">Architecture</a></li>
     <li><a href="lineage.html">Data Lineage</a></li>
     <li><a href="exceptions.html">Exceptions</a></li>
     <li><a href="reporting.html">Reporting</a></li>
     <li><a href="regulatory.html">Regulatory</a></li>
-    <li><a href="learn.html">Learn</a></li>
+    <li><a href="learn.html" aria-current="page">Learn</a></li>
     <li><a href="index.html#demonstrates" class="nav-cta">What This Demonstrates</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
@@ -42,30 +37,29 @@
 
 <section class="page-hero">
   <div class="container">
-    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Asset Class Coverage</p>
-    <span class="eyebrow">Multi-Asset Operations</span>
-    <h1>Asset Class Coverage</h1>
-    <p>One lifecycle, ten dialects. Every asset class speaks the same operational language — capture, confirm, net, clear, settle, account, report — but with its own conventions, calendars, collateral and rules. Select an asset class to see its trade flow, cash flow, settlement process, accounting treatment and reporting obligations.</p>
+    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Interactive Learning Hub</p>
+    <span class="eyebrow">Gamified Knowledge</span>
+    <h1>Interactive Learning Hub</h1>
+    <p>Reading about the lifecycle is not the same as knowing it. These challenges test the judgment calls practitioners make — and every answer comes with the reasoning, because the explanation is the lesson.</p>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="container">
-    <div class="tabs" id="ac-tabs" role="tablist" aria-label="Asset classes"></div>
-    <div id="ac-panel" role="tabpanel"></div>
+    <div id="quiz-mount"></div>
   </div>
 </section>
 
 <section class="section-tight" style="background:rgba(13,31,60,0.35);border-block:1px solid var(--glass-border)">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Pattern Recognition</span>
-      <h2>What differs, what never does.</h2>
+      <span class="eyebrow">Visual Learning Modules</span>
+      <h2>Study paths through the platform.</h2>
     </div>
     <div class="grid grid-3">
-      <div class="card reveal"><h3>Never differs</h3><p>Confirmation must happen. Settlement must be DVP where possible. The ledger must reconcile. Regulatory populations must be complete. Asset class changes the vocabulary, not the discipline.</p></div>
-      <div class="card reveal"><h3>Always differs</h3><p>Settlement mechanics (CCP vs bilateral vs CSD), collateral treatment, accrual conventions and the accounting classification driven by business model and intent.</p></div>
-      <div class="card reveal"><h3>The trap</h3><p>Assuming one asset class's operations for another. Repos are not sales by default. FX has principal risk that equities do not. Written options can be exercised against you any business day.</p></div>
+      <div class="card reveal"><span class="card-icon">①</span><h3>The Front-to-Back Path</h3><p>Start at the <a href="lifecycle.html">Lifecycle Explorer</a>, then see how each asset class bends the journey in <a href="asset-classes.html">Asset Classes</a>, finish with the <a href="lineage.html">Lineage Explorer</a>. Time: ~30 minutes.</p></div>
+      <div class="card reveal"><span class="card-icon">②</span><h3>The Operations Path</h3><p>Focus on where things break: <a href="exceptions.html">Exception Management</a>, settlement stages in the lifecycle, and the reconciliation step. Best for ops and middle-office interviews. Time: ~20 minutes.</p></div>
+      <div class="card reveal"><span class="card-icon">③</span><h3>The Finance &amp; Reg Path</h3><p>Follow the money: <a href="reporting.html">Financial Reporting Layer</a>, then <a href="regulatory.html">Regulatory Reporting</a>, then the accounting track in the quiz. Best for finance, audit and reporting roles. Time: ~25 minutes.</p></div>
     </div>
   </div>
 </section>
