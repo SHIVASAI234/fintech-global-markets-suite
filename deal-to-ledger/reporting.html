@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Reporting Layer — Journal Entries, Accounting Events &amp; Ledger Posting | Deal-to-Ledger</title>
+<meta name="description" content="How financial transactions flow into the balance sheet, income statement and cash flow statement: accounting events, journal entries and ledger posting logic with worked examples for purchases, settlements, accruals and margin.">
+<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/reporting.html">
+<meta property="og:title" content="Financial Reporting Layer — Deal-to-Ledger">
+<meta property="og:description" content="From accounting events to journal entries to financial statements, with worked examples.">
+<meta name="theme-color" content="#0a192f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Financial Reporting Layer","description":"How trade lifecycle events become accounting events, journal entries, ledger postings and financial statements.","learningResourceType":"Interactive guide","teaches":["Journal entries","Ledger posting logic","Accounting events","Fair value accounting"],"provider":{"@type":"Organization","name":"Deal-to-Ledger"}}
+</script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="brand" href="index.html"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+  <ul class="nav-links">
+    <li><a href="lifecycle.html">Lifecycle</a></li>
+    <li><a href="asset-classes.html">Asset Classes</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="lineage.html">Data Lineage</a></li>
+    <li><a href="exceptions.html">Exceptions</a></li>
+    <li><a href="reporting.html" aria-current="page">Reporting</a></li>
+    <li><a href="regulatory.html">Regulatory</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="index.html#demonstrates" class="nav-cta">What This Demonstrates</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Financial Reporting Layer</p>
+    <span class="eyebrow">From Trade to Statements</span>
+    <h1>Financial Reporting Layer</h1>
+    <p>Every number on the balance sheet was once a trade ticket. This layer shows the translation: lifecycle events become accounting events, accounting events become journal entries, journals become sub-ledger balances, sub-ledgers roll into the general ledger — and the GL becomes the statements the outside world reads.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ledger Posting Logic</span>
+      <h2>Worked examples: one trade, four journals.</h2>
+      <p class="lead">A purchase of 10,000 shares of XYZ at $50.00, bought Tuesday, settling T+1 Wednesday, marked to $51 by Friday. Watch the accounting events chain.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3>1 · Trade date — book the purchase</h3>
+        <p class="mb-2">Under trade-date accounting (typical for trading portfolios), the position and obligation are recognized when the trade executes, not when cash moves.</p>
+        <div class="journal">
+          <span class="head">Journal · Trade Date · Trading Portfolio</span>
+          <span class="dr">DR&nbsp; Trading Assets — XYZ Equity&nbsp;&nbsp;&nbsp;&nbsp;$500,000</span><br>
+          <span class="cr">CR&nbsp;&nbsp; Payables to Brokers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$500,000</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>2 · Settlement date — settle the cash</h3>
+        <p class="mb-2">On T+1, the payable flips to a cash outflow via DVP. No P&amp;L impact — this is a balance-sheet substitution, and its correctness is proven by <a href="exceptions.html">cash reconciliation</a>.</p>
+        <div class="journal">
+          <span class="head">Journal · Settlement Date · Cash Movement</span>
+          <span class="dr">DR&nbsp; Payables to Brokers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$500,000</span><br>
+          <span class="cr">CR&nbsp;&nbsp; Cash at Bank (Settlement Acct)&nbsp;&nbsp;$500,000</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>3 · Period end — mark to market</h3>
+        <p class="mb-2">FVPL classification means the position re-marks daily through P&amp;L. Independent Price Verification (IPV) feeds the valuation; unrealized gain moves through the fair-value reserve.</p>
+        <div class="journal">
+          <span class="head">Journal · Period End · Revaluation (10,000 × $1)</span>
+          <span class="dr">DR&nbsp; Trading Assets — Valuation Adj.&nbsp;$10,000</span><br>
+          <span class="cr">CR&nbsp;&nbsp; Unrealized P&amp;L (Income Statement)&nbsp;$10,000</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>4 · Corporate action — the dividend</h3>
+        <p class="mb-2">On ex-date the entitlement accrues; on pay-date cash arrives. Recognition timing differs by standard — accrual on ex-date is common for FVPL holdings.</p>
+        <div class="journal">
+          <span class="head">Journal · Pay Date · Dividend ($0.50/sh)</span>
+          <span class="dr">DR&nbsp; Dividend Receivable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$5,000</span><br>
+          <span class="cr">CR&nbsp;&nbsp; Dividend Income&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$5,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" style="background:rgba(13,31,60,0.35);border-block:1px solid var(--glass-border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Statement Impact</span>
+      <h2>Where each lifecycle event lands.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><h3>Balance Sheet</h3><p>Positions (trading assets, AFS, HTM), margin balances (receivable/payable), collateral posted, accrued receivables, and the payables/cash substitution on settlement. Classification (FVPL/FVOCI/amortised cost) is decided at initial recognition per business model — change it later and you have a problem.</p></div>
+      <div class="card reveal"><h3>Income Statement</h3><p>Realized P&amp;L on disposal, unrealized revaluation for FVPL, coupon and dividend income, accruals and amortisation, financing costs on repos, and — for hedges — the effectiveness-driven split between OCI and P&amp;L.</p></div>
+      <div class="card reveal"><h3>Cash Flow Statement</h3><p>Settlement flows drive operating (trading) vs investing (strategic) classification; margin movements are financing-adjacent; collateral posted/received is disclosed but often stays on-balance-sheet. The cash flow statement reconciles what the ledger says happened to what the nostro actually received.</p></div>
+    </div>
+    <div class="note reveal mt-3">
+      <b>Accounting-event thinking:</b> a trade is not one accounting event — it is a chain: execution, settlement, daily valuation, accruals, corporate actions, disposal. Missing any link misstates the statements. That is why <a href="lifecycle.html">the lifecycle</a> and the ledger are the same story told twice.
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.8rem"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+        <p class="text-dim" style="max-width:280px">The definitive visual guide to how trades move through modern financial markets.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="lifecycle.html">Trade Lifecycle</a></li>
+        <li><a href="asset-classes.html">Asset Classes</a></li>
+        <li><a href="architecture.html">Systems Architecture</a></li>
+        <li><a href="lineage.html">Data Lineage</a></li>
+      </ul></div>
+      <div><h4>Operate</h4><ul>
+        <li><a href="exceptions.html">Exception Management</a></li>
+        <li><a href="reporting.html">Financial Reporting</a></li>
+        <li><a href="regulatory.html">Regulatory Reporting</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="learn.html">Knowledge Checks</a></li>
+        <li><a href="learn.html">Quizzes</a></li>
+        <li><a href="index.html#demonstrates">What This Demonstrates</a></li>
+      </ul></div>
+    </div>
+    <p class="footer-note">Deal-to-Ledger — educational platform. Content is for learning purposes and is not investment, legal or accounting advice.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

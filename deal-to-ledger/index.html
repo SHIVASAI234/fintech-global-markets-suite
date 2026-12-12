@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal-to-Ledger — The Definitive Visual Guide to Trade Lifecycle &amp; Post-Trade Processing</title>
+<meta name="description" content="From trade execution to financial reporting: explore how transactions flow across front office, middle office, back office, settlement, accounting and regulatory reporting infrastructure. Interactive trade lifecycle, asset class operations, data lineage and exception management.">
+<meta name="keywords" content="trade lifecycle, deal to ledger, capital markets operations, financial engineering, settlement process, reconciliation, derivatives operations, post trade processing, financial market infrastructure, ledger accounting">
+<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deal-to-Ledger — From Trade Execution to Financial Reporting">
+<meta property="og:description" content="The definitive visual guide to how trades move through modern financial markets.">
+<meta property="og:url" content="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a192f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Deal-to-Ledger",
+      "url": "https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/",
+      "description": "The definitive visual guide to how trades move through modern financial markets — from execution to accounting and regulatory reporting.",
+      "inLanguage": "en",
+      "educationalLevel": "Professional",
+      "about": ["Trade Lifecycle", "Post-Trade Processing", "Capital Markets Operations", "Financial Market Infrastructure"]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Trade Lifecycle Explorer",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Trade Capture"},
+        {"@type":"ListItem","position":2,"name":"Trade Validation"},
+        {"@type":"ListItem","position":3,"name":"Risk Checks"},
+        {"@type":"ListItem","position":4,"name":"Confirmation"},
+        {"@type":"ListItem","position":5,"name":"Netting"},
+        {"@type":"ListItem","position":6,"name":"Clearing"},
+        {"@type":"ListItem","position":7,"name":"Settlement"},
+        {"@type":"ListItem","position":8,"name":"Accounting"},
+        {"@type":"ListItem","position":9,"name":"Ledger Posting"},
+        {"@type":"ListItem","position":10,"name":"Reconciliation"},
+        {"@type":"ListItem","position":11,"name":"Regulatory Reporting"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the trade lifecycle?",
+          "acceptedAnswer": {"@type": "Answer","text": "The trade lifecycle is the end-to-end path of a financial transaction from execution through capture, validation, risk checks, confirmation, netting, clearing, settlement, accounting, ledger posting, reconciliation and regulatory reporting."}
+        },
+        {
+          "@type": "Question",
+          "name": "What is post-trade processing?",
+          "acceptedAnswer": {"@type": "Answer","text": "Post-trade processing covers everything that happens after execution: confirmation, clearing, settlement, custody, accounting, reconciliation and regulatory reporting of the trade."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="brand" href="index.html"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+  <ul class="nav-links">
+    <li><a href="lifecycle.html">Lifecycle</a></li>
+    <li><a href="asset-classes.html">Asset Classes</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="lineage.html">Data Lineage</a></li>
+    <li><a href="exceptions.html">Exceptions</a></li>
+    <li><a href="reporting.html">Reporting</a></li>
+    <li><a href="regulatory.html">Regulatory</a></li>
+    <li><a href="learn.html">Learn</a></li>
+    <li><a href="#demonstrates" class="nav-cta">What This Demonstrates</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Capital Markets · Operations · Financial Engineering</span>
+        <h1>From Trade Execution to <span class="grad">Financial Reporting.</span></h1>
+        <p class="sub">Explore how financial transactions flow across front office, middle office, back office, settlement systems, accounting platforms, and regulatory reporting infrastructures.</p>
+        <div class="hero-ctas">
+          <a href="lifecycle.html" class="btn btn-primary">Explore the Trade Lifecycle →</a>
+          <a href="lineage.html" class="btn btn-ghost">Trace the Data Lineage</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="flow-stage">
+          <div class="stage-title"><span><span class="live-dot"></span>Trade Journey — Live Simulation</span><span class="live">STP: ON</span></div>
+          <div class="pipeline" id="hero-flow"></div>
+          <p class="text-dim mt-2" style="font-size:.8rem">Each stage a trade passes between execution and the general ledger. Click through to any stage in the <a href="lifecycle.html">Lifecycle Explorer</a> for inputs, outputs, systems, risks and controls.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-4 mt-3 reveal">
+      <div class="stat-card"><div class="stat-value"><span data-countup="130">0</span>T+</div><div class="stat-label">Annual settlement value through Euroclear group alone</div><div class="stat-src">Euroclear annual figures</div></div>
+      <div class="stat-card"><div class="stat-value"><span data-countup="2.2">0</span>T</div><div class="stat-label">Average daily cleared volume across US equity markets</div><div class="stat-src">SIFMA market data</div></div>
+      <div class="stat-card"><div class="stat-value"><span data-countup="24">0</span>hrs</div><div class="stat-label">Settlement cycle in North America since May 2024</div><div class="stat-src">SEC T+1 rule</div></div>
+      <div class="stat-card"><div class="stat-value"><span data-countup="10">0</span>B+</div><div class="stat-label">Cumulative regulatory fines for transaction reporting failures since 2015</div><div class="stat-src">Public enforcement actions</div></div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span><b>LIFECYCLE</b> CAPTURE → VALIDATE → RISK → CONFIRM → NET → CLEAR → SETTLE → ACCOUNT → LEDGER → RECON → REPORT</span>
+      <span><b>T+1</b> NORTH AMERICA · <b>T+2</b> EUROPE · <b>CSDR</b> PENALTIES ACTIVE</span>
+      <span><b>EMIR REFIT</b> FIELD VALIDATION · <b>MIFIR RTS 22</b> · <b>SFTR</b> · <b>CFTC 43/45</b></span>
+      <span><b>CLS</b> PVP SETTLEMENT · <b>SIMM</b> IM · <b>SOFR</b> BENCHMARK TRANSITION COMPLETE</span>
+      <span><b>LIFECYCLE</b> CAPTURE → VALIDATE → RISK → CONFIRM → NET → CLEAR → SETTLE → ACCOUNT → LEDGER → RECON → REPORT</span>
+      <span><b>T+1</b> NORTH AMERICA · <b>T+2</b> EUROPE · <b>CSDR</b> PENALTIES ACTIVE</span>
+      <span><b>EMIR REFIT</b> FIELD VALIDATION · <b>MIFIR RTS 22</b> · <b>SFTR</b> · <b>CFTC 43/45</b></span>
+      <span><b>CLS</b> PVP SETTLEMENT · <b>SIMM</b> IM · <b>SOFR</b> BENCHMARK TRANSITION COMPLETE</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= WHY IT MATTERS ================= -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Deal-to-Ledger Matters</span>
+      <h2>Every trade is a promise. The lifecycle is how the promise is kept.</h2>
+      <p class="lead">Execution is 1% of the story. What happens in the milliseconds, hours and days after the fill determines whether the firm gets paid, survives the risk, satisfies the regulator — and can trust its own books.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <span class="card-icon">⚠</span>
+        <h3>Operational risk is financial risk</h3>
+        <p>Wrong SSIs, missed confirmations and stale static data turn directly into losses. Knight Capital lost $440m in 45 minutes on a deployment failure; Société Générale lost €4.9bn on unmonitored operational exposures. Post-trade infrastructure is where technology risk becomes P&amp;L.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">⇌</span>
+        <h3>Settlement risk concentrates money</h3>
+        <p>Every bilateral FX leg that settles outside CLS carries principal risk — paying away one currency before receiving the other. Herstatt Bank's 1974 failure gave the risk its name; CLS, DVP and netting exist because the industry has already paid for the lesson.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">⌘</span>
+        <h3>Regulation punishes bad data</h3>
+        <p>EMIR, MiFIR, SFTR and CFTC regimes have produced billions in fines — not for bad trades, but for bad records: missing UTIs, late reports, inaccurate fields. Reporting quality is a first-order control, not an afterthought.</p>
+      </div>
+      <div class="card reveal">
+        <span class="card-icon">₪</span>
+        <h3>Reporting accuracy starts at capture</h3>
+        <p>The balance sheet is a projection of trade capture. A booking error is not an operations nuisance — it is a misstated asset, a wrong NAV, a wrong capital number. Financial reporting integrity is won or lost in the first five minutes of a trade's life.</p>
+      </div>
+    </div>
+
+    <div class="note reveal mt-3">
+      <b>The storytelling shift:</b> most explainers describe <i>what happens</i>. Deal-to-Ledger explains <i>why it happens, what goes wrong, how firms control it</i> — and what it costs the business, the regulator's view, and the financial statements when it fails.
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM SECTIONS ================= -->
+<section class="section" id="platform" style="background:rgba(13,31,60,0.35);border-block:1px solid var(--glass-border)">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Platform</span>
+      <h2>Seven interactive modules, one connected story.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><span class="card-icon">◈</span><h3>Trade Lifecycle Explorer</h3><p>All 11 stages from capture to regulatory reporting — inputs, outputs, systems, risks, controls and regulatory hooks for each.</p><a class="card-link" href="lifecycle.html">Open the explorer →</a></div>
+      <div class="card reveal"><span class="card-icon">▤</span><h3>Asset Class Coverage</h3><p>Equities, fixed income, FX, futures, options, IRS, credit derivatives, repos, securities lending and commodities — trade flow, cash flow, settlement, accounting and reporting for each.</p><a class="card-link" href="asset-classes.html">Compare asset classes →</a></div>
+      <div class="card reveal"><span class="card-icon">▣</span><h3>Systems Architecture</h3><p>OMS, EMS, risk, market data, trade repositories, clearing houses, accounting, warehouses and regulatory platforms — and how data moves between them.</p><a class="card-link" href="architecture.html">View the architecture →</a></div>
+      <div class="card reveal"><span class="card-icon">⇋</span><h3>Data Lineage Explorer</h3><p>Click any node from trader to regulatory filing to see source data, transformations, controls and dependencies.</p><a class="card-link" href="lineage.html">Trace the lineage →</a></div>
+      <div class="card reveal"><span class="card-icon">⚠</span><h3>Exception Management</h3><p>Failed trades, settlement and cash breaks, corporate action issues, currency mismatches and static data problems — detection, workflow, impact.</p><a class="card-link" href="exceptions.html">Enter the exception centre →</a></div>
+      <div class="card reveal"><span class="card-icon">₪</span><h3>Reporting &amp; Regulatory Layers</h3><p>How trades become journal entries, statements and submissions — with EMIR, MiFID II, SFTR, CFTC and SEC lineage.</p><a class="card-link" href="reporting.html">Follow the money →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECRUITER SECTION ================= -->
+<section class="section" id="demonstrates">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">For Recruiters &amp; Hiring Managers</span>
+      <h2>What This Demonstrates</h2>
+      <p class="lead">This platform is a working demonstration of how its author thinks: systems thinking, data lineage discipline, risk awareness and regulatory literacy — the exact capabilities capital markets firms test for.</p>
+    </div>
+    <div class="split">
+      <div class="reveal">
+        <div class="skill-meter"><div class="row"><b>Capital Markets Knowledge</b><span>Multi-asset coverage</span></div><div class="meter"><i data-width="92%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Trade Lifecycle Expertise</b><span>11 stages, end-to-end</span></div><div class="meter"><i data-width="95%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Operations Understanding</b><span>Middle &amp; back office depth</span></div><div class="meter"><i data-width="90%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Financial Engineering Skills</b><span>Conventions, valuation, margin models</span></div><div class="meter"><i data-width="85%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Systems Thinking</b><span>Enterprise architecture &amp; integration</span></div><div class="meter"><i data-width="90%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Data Lineage Understanding</b><span>Source-to-report traceability</span></div><div class="meter"><i data-width="93%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Risk Awareness</b><span>Operational, settlement, counterparty</span></div><div class="meter"><i data-width="88%"></i></div></div>
+        <div class="skill-meter"><div class="row"><b>Regulatory Knowledge</b><span>EMIR · MiFID II · SFTR · CFTC · SEC</span></div><div class="meter"><i data-width="87%"></i></div></div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>How to read this as a portfolio piece</h3>
+          <p class="mb-2">The site demonstrates three layers of capability at once:</p>
+          <ul style="list-style:none">
+            <li style="padding:.4rem 0"><b style="color:var(--accent)">Domain depth</b> — lifecycle content reflects how the middle office actually talks: UTIs, SSIs, nostros, SIMM, CSDR penalties, day-one P&amp;L.</li>
+            <li style="padding:.4rem 0"><b style="color:var(--accent)">Data architecture thinking</b> — the lineage explorer models a golden-source mindset: one trade record, many consumers, every hop controlled.</li>
+            <li style="padding:.4rem 0"><b style="color:var(--accent)">Product &amp; engineering craft</b> — a performant, accessible, SEO-structured interactive platform built with production front-end practice.</li>
+          </ul>
+          <p class="text-dim mt-2">Relevant for roles in financial engineering, capital markets operations, fintech product, quantitative finance and market infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="eyebrow" style="justify-content:center">Start Anywhere</span>
+      <h2 class="mb-2">Begin at the fill. End at the filing.</h2>
+      <div class="hero-ctas" style="justify-content:center">
+        <a href="lifecycle.html" class="btn btn-primary">Walk the 11-Stage Lifecycle</a>
+        <a href="learn.html" class="btn btn-ghost">Test Yourself in the Learning Hub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.8rem"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
+        <p class="text-dim" style="max-width:280px">The definitive visual guide to how trades move through modern financial markets — from execution to accounting and regulatory reporting.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="lifecycle.html">Trade Lifecycle</a></li>
+        <li><a href="asset-classes.html">Asset Classes</a></li>
+        <li><a href="architecture.html">Systems Architecture</a></li>
+        <li><a href="lineage.html">Data Lineage</a></li>
+      </ul></div>
+      <div><h4>Operate</h4><ul>
+        <li><a href="exceptions.html">Exception Management</a></li>
+        <li><a href="reporting.html">Financial Reporting</a></li>
+        <li><a href="regulatory.html">Regulatory Reporting</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="learn.html">Knowledge Checks</a></li>
+        <li><a href="learn.html">Quizzes</a></li>
+        <li><a href="index.html#demonstrates">What This Demonstrates</a></li>
+      </ul></div>
+    </div>
+    <p class="footer-note">Deal-to-Ledger — educational platform. Content is for learning purposes and is not investment, legal or accounting advice. Statistics cite public industry sources.</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
