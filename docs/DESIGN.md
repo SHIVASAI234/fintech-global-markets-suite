@@ -1,6 +1,6 @@
 # Deal-to-Ledger — Site Redesign: Architecture, UX & Implementation Plan
 
-The `deal-to-ledger/` directory is a production-grade, dependency-free static platform explaining the end-to-end
+The `docs/` directory is a production-grade, dependency-free static platform explaining the end-to-end
 financial transaction lifecycle, from execution to accounting and regulatory reporting.
 
 ---
@@ -8,7 +8,7 @@ financial transaction lifecycle, from execution to accounting and regulatory rep
 ## 1. Information Architecture
 
 ```
-deal-to-ledger/
+docs/
 ├── index.html              Hero · stats · why-it-matters · module map · recruiter section
 ├── lifecycle.html          Trade Lifecycle Explorer (11 interactive stages)
 ├── asset-classes.html      10 asset-class modules (tabbed)
@@ -78,7 +78,7 @@ and *business/regulatory/accounting impact* — not just *what*.
 
 ## 7. Suggested Next Steps
 
-1. Enable GitHub Pages for `deal-to-ledger/` (Settings → Pages → deploy from branch, root of `/deal-to-ledger`)
+1. Enable GitHub Pages (Settings → Pages → Deploy from branch → main → /docs)
 2. Update canonical/sitemap URLs if hosted on a custom domain
 3. Add analytics (e.g. a privacy-friendly counter) and monitor quiz engagement
 4. Extend `data.js`: deeper asset-class examples, per-jurisdiction regulatory timelines

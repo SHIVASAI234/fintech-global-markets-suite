@@ -3,18 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Lineage Explorer — Trader to Regulatory Reporting | Deal-to-Ledger</title>
-<meta name="description" content="Interactive data lineage for financial transactions: trace how a trader's decision becomes an order, execution, booking, risk exposure, settlement, accounting event, ledger balance and regulatory submission — with source data, transformations, controls and dependencies at every hop.">
-<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/deal-to-ledger/lineage.html">
-<meta property="og:title" content="Data Lineage Explorer — Deal-to-Ledger">
-<meta property="og:description" content="Click any node from trader to regulatory filing: source data, transformations, controls, dependencies.">
+<title>Asset Class Coverage — Equities, Fixed Income, FX, Derivatives, Repos &amp; More | Deal-to-Ledger</title>
+<meta name="description" content="How ten asset classes move through the trade lifecycle: equities, fixed income, foreign exchange, futures, options, interest rate swaps, credit derivatives, repos, securities lending and commodities. Trade flow, cash flow, settlement process, accounting treatment and reporting obligations.">
+<link rel="canonical" href="https://shivasai234.github.io/fintech-global-markets-suite/asset-classes.html">
+<meta property="og:title" content="Asset Class Coverage — Deal-to-Ledger">
+<meta property="og:description" content="Trade flow, cash flow, settlement, accounting and reporting for ten asset classes.">
 <meta name="theme-color" content="#0a192f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LearningResource","name":"Data Lineage Explorer","description":"Interactive visualization of data lineage from trader decision to regulatory reporting in capital markets.","learningResourceType":"Interactive guide","provider":{"@type":"Organization","name":"Deal-to-Ledger"}}
+{"@context":"https://schema.org","@type":"ItemList","name":"Asset Class Coverage","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Equities"},{"@type":"ListItem","position":2,"name":"Fixed Income"},
+{"@type":"ListItem","position":3,"name":"Foreign Exchange"},{"@type":"ListItem","position":4,"name":"Futures"},
+{"@type":"ListItem","position":5,"name":"Options"},{"@type":"ListItem","position":6,"name":"Interest Rate Swaps"},
+{"@type":"ListItem","position":7,"name":"Credit Derivatives"},{"@type":"ListItem","position":8,"name":"Repos"},
+{"@type":"ListItem","position":9,"name":"Securities Lending"},{"@type":"ListItem","position":10,"name":"Commodities"}]}
 </script>
 </head>
 <body>
@@ -23,9 +28,9 @@
   <a class="brand" href="index.html"><span class="logo-mark">D→L</span>Deal<em>to</em>Ledger</a>
   <ul class="nav-links">
     <li><a href="lifecycle.html">Lifecycle</a></li>
-    <li><a href="asset-classes.html">Asset Classes</a></li>
+    <li><a href="asset-classes.html" aria-current="page">Asset Classes</a></li>
     <li><a href="architecture.html">Architecture</a></li>
-    <li><a href="lineage.html" aria-current="page">Data Lineage</a></li>
+    <li><a href="lineage.html">Data Lineage</a></li>
     <li><a href="exceptions.html">Exceptions</a></li>
     <li><a href="reporting.html">Reporting</a></li>
     <li><a href="regulatory.html">Regulatory</a></li>
@@ -37,33 +42,30 @@
 
 <section class="page-hero">
   <div class="container">
-    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Data Lineage Explorer</p>
-    <span class="eyebrow">Source-to-Report Traceability</span>
-    <h1>Data Lineage Explorer</h1>
-    <p>A regulatory filing is nine hops away from a human decision. Every hop transforms the data — and every transformation is a place where it can silently diverge from the truth. Click any node to inspect its source data, transformations, controls and dependencies.</p>
+    <p class="breadcrumbs"><a href="index.html">Deal-to-Ledger</a> / Asset Class Coverage</p>
+    <span class="eyebrow">Multi-Asset Operations</span>
+    <h1>Asset Class Coverage</h1>
+    <p>One lifecycle, ten dialects. Every asset class speaks the same operational language — capture, confirm, net, clear, settle, account, report — but with its own conventions, calendars, collateral and rules. Select an asset class to see its trade flow, cash flow, settlement process, accounting treatment and reporting obligations.</p>
   </div>
 </section>
 
 <section class="section-tight">
   <div class="container">
-    <div class="lineage-layout">
-      <div class="card lineage-map reveal" id="lineage-map" aria-label="Interactive lineage map"></div>
-      <div class="lineage-detail" id="lineage-detail"></div>
-    </div>
+    <div class="tabs" id="ac-tabs" role="tablist" aria-label="Asset classes"></div>
+    <div id="ac-panel" role="tabpanel"></div>
   </div>
 </section>
 
 <section class="section-tight" style="background:rgba(13,31,60,0.35);border-block:1px solid var(--glass-border)">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Why Lineage Discipline Matters</span>
-      <h2>The regulator audits the pipeline, not just the filing.</h2>
-      <p class="lead">When a supervisor finds an inaccurate transaction report, the remediation is never "fix the report" — it is trace the field back through every system it touched, fix the transformation, and prove completeness. BCBS 239 exists precisely because banks lost the ability to explain their own risk numbers.</p>
+      <span class="eyebrow">Pattern Recognition</span>
+      <h2>What differs, what never does.</h2>
     </div>
     <div class="grid grid-3">
-      <div class="card reveal"><h3>Golden source, many consumers</h3><p>Risk, settlement, accounting and reporting must all read the same trade record. Parallel books guarantee divergence — the question is only when.</p></div>
-      <div class="card reveal"><h3>Every hop is a control point</h3><p>Record counts, hash totals, completeness reconciliations and validation rules at each hop turn lineage from documentation into an operating control.</p></div>
-      <div class="card reveal"><h3>Drill-back or it did not happen</h3><p>A balance that cannot be drilled back to its source trades is an unexplained number — in audit terms, an unproved assertion.</p></div>
+      <div class="card reveal"><h3>Never differs</h3><p>Confirmation must happen. Settlement must be DVP where possible. The ledger must reconcile. Regulatory populations must be complete. Asset class changes the vocabulary, not the discipline.</p></div>
+      <div class="card reveal"><h3>Always differs</h3><p>Settlement mechanics (CCP vs bilateral vs CSD), collateral treatment, accrual conventions and the accounting classification driven by business model and intent.</p></div>
+      <div class="card reveal"><h3>The trap</h3><p>Assuming one asset class's operations for another. Repos are not sales by default. FX has principal risk that equities do not. Written options can be exercised against you any business day.</p></div>
     </div>
   </div>
 </section>
